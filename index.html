@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de tarjetas — Consolidado General</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body data-sede="CONSOLIDADO">
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">LS</div>
+        <div>
+          <h1 class="brand-title">Gestión de tarjetas Multi-Sede</h1>
+          <p class="brand-subtitle">Lean Solutions - Group · Consolidado General</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-exportar-excel" type="button" class="btn btn-excel">Exportar Excel (.xlsx)</button>
+      </div>
+    </div>
+    <nav id="nav-sedes" class="nav-sedes" aria-label="Navegación de sedes"></nav>
+  </header>
+
+  <main class="main-container">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top"><span>Total Registros</span><span class="kpi-dot dot-slate"></span></div>
+        <p id="kpi-total" class="kpi-value">0</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="text-amber">Pendientes</span><span class="kpi-dot dot-amber"></span></div>
+        <p id="kpi-pendiente" class="kpi-value text-amber">0</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="text-blue">En Proceso</span><span class="kpi-dot dot-blue"></span></div>
+        <p id="kpi-proceso" class="kpi-value text-blue">0</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="text-emerald">Entregados</span><span class="kpi-dot dot-emerald"></span></div>
+        <p id="kpi-entregado" class="kpi-value text-emerald">0</p>
+      </div>
+    </section>
+
+    <div class="content-grid single-col">
+      <section class="card">
+        <div class="table-toolbar">
+          <div>
+            <span class="table-title">Consolidado general de registros</span>
+            <span class="table-subtitle">(Recopila todas las sedes)</span>
+          </div>
+          <div class="toolbar-filters">
+            <input id="filtro-texto" type="text" placeholder="Buscar nombre, ID BioStar..." />
+            <select id="filtro-sede">
+              <option value="TODAS">Todas las sedes</option>
+            </select>
+            <select id="filtro-estado">
+              <option value="TODOS">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="En proceso">En proceso</option>
+              <option value="Entregado">Entregado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre Completo</th>
+                <th>ID BioStar</th>
+                <th>Fecha</th>
+                <th>Sede</th>
+                <th>Estado</th>
+                <th>Observaciones</th>
+                <th style="text-align:right;">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-body"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          No hay registros en el consolidado todavía.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal-eliminar" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>¿Eliminar registro?</h3>
+      <p id="texto-eliminar">Esta acción quitará el registro de la sede y del consolidado.</p>
+      <div class="modal-actions">
+        <button id="cancelar-eliminar" type="button" class="btn btn-secondary">Cancelar</button>
+        <button id="confirmar-eliminar" type="button" class="btn btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de tarjetas — IBP</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body data-sede="IBP">
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">LS</div>
+        <div>
+          <h1 class="brand-title">Gestión de tarjetas — IBP</h1>
+          <p class="brand-subtitle">Lean Solutions - Group</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-exportar-excel" type="button" class="btn btn-excel">Exportar Excel (.xlsx)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top"><span>Total Registros</span><span class="kpi-dot dot-slate"></span></div>
+        <p id="kpi-total" class="kpi-value">0</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="text-amber">Pendientes</span><span class="kpi-dot dot-amber"></span></div>
+        <p id="kpi-pendiente" class="kpi-value text-amber">0</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="text-blue">En Proceso</span><span class="kpi-dot dot-blue"></span></div>
+        <p id="kpi-proceso" class="kpi-value text-blue">0</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="text-emerald">Entregados</span><span class="kpi-dot dot-emerald"></span></div>
+        <p id="kpi-entregado" class="kpi-value text-emerald">0</p>
+      </div>
+    </section>
+
+    <div class="content-grid">
+      <section class="card">
+        <div class="form-header">
+          <h2>Nuevo Registro</h2>
+          <span class="sede-badge">IBP</span>
+        </div>
+        <form id="registro-form" class="form-body">
+          <div class="field">
+            <label for="f-nombre">Nombre Completo</label>
+            <input id="f-nombre" type="text" required placeholder="Ej. Laura Gómez" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="f-fecha">Fecha</label>
+              <input id="f-fecha" type="date" required />
+            </div>
+            <div class="field">
+              <label for="f-biostar">ID BioStar</label>
+              <input id="f-biostar" type="text" required placeholder="Ej. 104523" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-sede">Nombre de la sede</label>
+            <input id="f-sede" type="text" readonly value="IBP" />
+          </div>
+
+          <div class="field">
+            <label for="f-estado">Estado inicial</label>
+            <select id="f-estado" required>
+              <option value="Pendiente">Pendiente</option>
+              <option value="En proceso">En proceso</option>
+              <option value="Entregado">Entregado</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f-observaciones">Descripción / Observaciones</label>
+            <textarea id="f-observaciones" required placeholder="Describe la solicitud, reporte o novedad de la sede..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="table-toolbar">
+          <div>
+            <span class="table-title">Historial de registros</span>
+            <span class="table-subtitle">(Sede IBP)</span>
+          </div>
+          <div class="toolbar-filters">
+            <input id="filtro-texto" type="text" placeholder="Buscar nombre, ID BioStar..." />
+            <select id="filtro-estado">
+              <option value="TODOS">Todos los estados</option>
+              <option value="Pendiente">Pendiente</option>
+              <option value="En proceso">En proceso</option>
+              <option value="Entregado">Entregado</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre Completo</th>
+                <th>ID BioStar</th>
+                <th>Fecha</th>
+                <th>Estado</th>
+                <th>Observaciones</th>
+                <th style="text-align:right;">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-body"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+          No hay registros en esta sede todavía.
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="modal-eliminar" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>¿Eliminar registro?</h3>
+      <p id="texto-eliminar">Esta acción quitará el registro de esta sede.</p>
+      <div class="modal-actions">
+        <button id="cancelar-eliminar" type="button" class="btn btn-secondary">Cancelar</button>
+        <button id="confirmar-eliminar" type="button" class="btn btn-danger">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
